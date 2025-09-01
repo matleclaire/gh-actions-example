@@ -25,6 +25,9 @@ jobs:
         run: |
           echo "MY_VAR=Overridden via GITHUB_ENV" >> $GITHUB_ENV
 
+      - name: Print env context
+        run: echo "${{toJson(env)}}"  
+    
       - name: Print the final value
         run: echo "Final MY_VAR value is $MY_VAR"  # And there?
 

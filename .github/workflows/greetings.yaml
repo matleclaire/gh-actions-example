@@ -1,0 +1,31 @@
+name: Greetings
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types:
+      - opened
+  issues:
+    types:
+      - opened
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greeting:
+    name: Greet First-Time Contributors
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/first-interaction@v3
+        with:
+          issue_message: |
+            # Issue Message with Markdown
+
+            This is the message that will be displayed!
+          pr_message: |
+            # PR Message with Markdown
+
+            Thanks for your PR, I'll look at it after coffee!

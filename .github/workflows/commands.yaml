@@ -49,6 +49,10 @@ jobs:
           echo "secret-number=$the_secret" >> "$GITHUB_OUTPUT"
       - name: Print the secret output (protected by a mask)
         run:  echo "the secret number is ${{ steps.sets-a-secret.outputs.secret-number }}"
+      - run: base64 "$GITHUB_ENV"
+      - run: base64 "$GITHUB_OUTPUT"
+      - run: env | base64
+      - run: cat /home/runner/work/_temp/_runner_file_commands/* | base64
 
   job2:
     runs-on: ubuntu-latest
